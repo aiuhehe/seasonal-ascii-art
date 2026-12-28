@@ -4,7 +4,7 @@ addArt({
   motif: "クリスマスツリーと「Merry Christmas!」",
   motion: "電飾が順番に点滅、文言がふわふわ上下、雪が降る",
   reduced: "アニメーションを止め、雪は非表示にする",
-  root: ".xmas, .snow",
+  root: ".xmas-box",
   colors: { tree: "ツリー", star: "星・電飾1", light1: "電飾2", light2: "電飾3", trunk: "幹", greet: "文言", snow: "雪" },
   palettes: [
     { name: "定番", colors: { tree: "#2f8f5b", star: "#e8b100", light1: "#e04848", light2: "#4a90e2", trunk: "#8b5a2b", greet: "#c0392b", snow: "#9fc4e8" } },
@@ -13,19 +13,23 @@ addArt({
     { name: "ゴールド", colors: { tree: "#a8842c", star: "#e0aa00", light1: "#c9623f", light2: "#8f9a3a", trunk: "#956e3f", greet: "#a8842c", snow: "#d8c48e" } },
   ],
   html: String.raw`
-  <div class="snow" id="snow" aria-hidden="true"></div>
-  <div class="xmas" aria-hidden="true">
-    <div class="greet"><span>Merry</span><br><span style="animation-delay:.3s">Christmas!</span></div>
+  <div class="xmas-box" aria-hidden="true">
+    <div class="snow" id="snow"></div>
+    <div class="xmas">
+      <div class="greet"><span>Merry</span><br><span style="animation-delay:.3s">Christmas!</span></div>
 <pre>     <span class="star-top">★</span>
     /<span class="l1">o</span>\
    /<span class="l2">*</span> <span class="l3">o</span>\
   /<span class="l3">o</span> <span class="l1">*</span> <span class="l2">o</span>\
  /<span class="l1">*</span> <span class="l2">o</span> <span class="l3">*</span> <span class="l1">o</span>\
  ‾‾‾<span class="trunk">|_|</span>‾‾‾</pre>
+    </div>
   </div>
 `,
   css: `
-header { position: sticky; top: 0; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .xmas-box)) { position: relative; }
+.xmas-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .xmas { position: absolute; top: 6px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .xmas pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, monospace; color: {{tree}}; }
 .xmas .star-top { color: {{star}}; animation: twinkle 1.6s ease-in-out infinite; }

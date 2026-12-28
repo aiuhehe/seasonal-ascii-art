@@ -4,7 +4,7 @@ addArt({
   motif: "ジャック・オー・ランタンと「Happy Halloween!」",
   motion: "目と口がろうそくのように揺らぎ、文言がふわふわ上下、コウモリが横切る",
   reduced: "アニメーションを止め、コウモリは非表示にする",
-  root: ".halloween, .halloween-bats",
+  root: ".halloween-box",
   colors: { pumpkin: "かぼちゃ", glow: "目と口", stem: "へた", greet: "文言", bat: "コウモリ" },
   palettes: [
     { name: "定番", colors: { pumpkin: "#e07b1a", glow: "#e8b100", stem: "#5d8a3a", greet: "#945dbb", bat: "#826b9b" } },
@@ -13,23 +13,27 @@ addArt({
     { name: "赤", colors: { pumpkin: "#d14231", glow: "#e8a200", stem: "#6d7c3b", greet: "#d24133", bat: "#9f6661" } },
   ],
   html: String.raw`
-  <div class="halloween-bats" aria-hidden="true">
-    <i style="top:18px">^v^</i>
-    <i style="top:44px;animation-duration:19s;animation-delay:-8s">^v^</i>
-    <i style="top:88px;animation-duration:16s;animation-delay:-12s">^v^</i>
-  </div>
-  <div class="halloween" aria-hidden="true">
-    <div class="greet"><span>Happy</span><br><span style="animation-delay:.3s">Halloween!</span></div>
+  <div class="halloween-box" aria-hidden="true">
+    <div class="halloween-bats">
+      <i style="top:18px">^v^</i>
+      <i style="top:44px;animation-duration:19s;animation-delay:-8s">^v^</i>
+      <i style="top:88px;animation-duration:16s;animation-delay:-12s">^v^</i>
+    </div>
+    <div class="halloween">
+      <div class="greet"><span>Happy</span><br><span style="animation-delay:.3s">Halloween!</span></div>
 <pre>        <span class="stem">__</span>
     .--'  '--.
    /  <span class="glow">^</span>    <span class="glow">^</span>  \
   |     <span class="glow">vv</span>     |
    \  <span class="glow">\____/</span>  /
     '--------'</pre>
+    </div>
   </div>
 `,
   css: `
-header { position: relative; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .halloween-box)) { position: relative; }
+.halloween-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .halloween { position: absolute; top: 8px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .halloween pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{pumpkin}}; }
 .halloween .greet { font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{greet}}; text-align: right; padding-bottom: 6px; }

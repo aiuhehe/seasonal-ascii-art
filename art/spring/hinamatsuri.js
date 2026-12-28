@@ -4,7 +4,7 @@ addArt({
   motif: "お内裏様とおひな様、「ひなまつり」",
   motion: "ひな人形がそっと左右に揺れ、桃の花びらが舞い、文言がふわふわ上下",
   reduced: "アニメーションを止め、花びらは非表示にする",
-  root: ".hina, .hina-fall",
+  root: ".hina-box",
   colors: { face: "顔", m: "お内裏様", f: "おひな様", crown: "冠", step: "ひな壇", greet: "文言", petal: "花びら" },
   palettes: [
     { name: "定番", colors: { face: "#b88a6a", m: "#4478b5", f: "#d1507f", crown: "#d9a000", step: "#d23f35", greet: "#cf4f7f", petal: "#f0a3bb" } },
@@ -13,9 +13,10 @@ addArt({
     { name: "桃", colors: { face: "#c0907a", m: "#8a7fc0", f: "#e8709a", crown: "#dba840", step: "#e0809a", greet: "#d1588f", petal: "#f5b8cc" } },
   ],
   html: String.raw`
-  <div class="hina-fall" id="hina-fall" aria-hidden="true"></div>
-  <div class="hina" aria-hidden="true">
-    <div class="greet"><span>ひな</span><br><span style="animation-delay:.3s">まつり</span></div>
+  <div class="hina-box" aria-hidden="true">
+    <div class="hina-fall" id="hina-fall"></div>
+    <div class="hina">
+      <div class="greet"><span>ひな</span><br><span style="animation-delay:.3s">まつり</span></div>
 <pre>    <span class="crown">_|_</span>         <span class="crown">\^/</span>
    <span class="a1">(o.o)</span>       <span class="a2">(-.-)</span>
    <span class="m">/|=|\</span>       <span class="f">/\=/\</span>
@@ -23,10 +24,13 @@ addArt({
  =====================
 #######################
 </pre>
+    </div>
   </div>
 `,
   css: `
-header { position: relative; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .hina-box)) { position: relative; }
+.hina-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .hina { position: absolute; top: 20px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .hina pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{step}}; }
 .hina .greet { font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{greet}}; text-align: right; padding-bottom: 6px; white-space: nowrap; }

@@ -4,7 +4,7 @@ addArt({
   motif: "打ち上げ花火と「Summer Festival!」",
   motion: "花火が中心から外へ順番に光り、文言がふわふわ上下",
   reduced: "アニメーションを止める",
-  root: ".hanabi",
+  root: ".hanabi-box",
   colors: { core: "中心", inner: "内側", outer: "外側", greet: "文言" },
   palettes: [
     { name: "夏祭り", colors: { core: "#e8a200", inner: "#e8573f", outer: "#3f8fd9", greet: "#d1495b" } },
@@ -13,8 +13,9 @@ addArt({
     { name: "虹", colors: { core: "#e8a200", inner: "#3dab6d", outer: "#a65fd0", greet: "#d9508a" } },
   ],
   html: String.raw`
-  <div class="hanabi" aria-hidden="true">
-    <div class="greet"><span>Summer</span><br><span style="animation-delay:.3s">Festival!</span></div>
+  <div class="hanabi-box" aria-hidden="true">
+    <div class="hanabi">
+      <div class="greet"><span>Summer</span><br><span style="animation-delay:.3s">Festival!</span></div>
 <pre class="small">
 
  <span class="outer">\ | /</span>
@@ -25,10 +26,13 @@ addArt({
  <span class="outer">--</span> <span class="inner">-</span> <span class="core">*</span> <span class="inner">-</span> <span class="outer">--</span>
     <span class="inner">/ | \</span>
    <span class="outer">/</span>  <span class="outer">|</span>  <span class="outer">\</span></pre>
+    </div>
   </div>
 `,
   css: `
-header { position: relative; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .hanabi-box)) { position: relative; }
+.hanabi-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .hanabi { position: absolute; top: 8px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .hanabi pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{outer}}; }
 .hanabi .greet { font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{greet}}; text-align: right; padding-bottom: 6px; }

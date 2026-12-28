@@ -4,7 +4,7 @@ addArt({
   motif: "鏡餅と「Happy New Year!」",
   motion: "橙がきらめき、文言がふわふわ上下、紙吹雪が舞う",
   reduced: "アニメーションを止め、紙吹雪は非表示にする",
-  root: ".newyear, .newyear-fall",
+  root: ".newyear-box",
   colors: { mochi: "餅", daidai: "橙", leaf: "葉", stand: "台", greet: "文言", confetti: "紙吹雪" },
   palettes: [
     { name: "紅白", colors: { mochi: "#8d949e", daidai: "#ee8a1d", leaf: "#3f9156", stand: "#d23f35", greet: "#d23f35", confetti: "#e0a92e" } },
@@ -13,9 +13,10 @@ addArt({
     { name: "桃", colors: { mochi: "#c98aa0", daidai: "#f0954a", leaf: "#6faa6a", stand: "#c4587e", greet: "#c4587e", confetti: "#f0b3c5" } },
   ],
   html: String.raw`
-  <div class="newyear-fall" id="newyear-fall" aria-hidden="true"></div>
-  <div class="newyear" aria-hidden="true">
-    <div class="greet"><span>Happy</span><br><span style="animation-delay:.3s">New Year!</span></div>
+  <div class="newyear-box" aria-hidden="true">
+    <div class="newyear-fall" id="newyear-fall"></div>
+    <div class="newyear">
+      <div class="greet"><span>Happy</span><br><span style="animation-delay:.3s">New Year!</span></div>
 <pre>       <span class="leaf">'</span>
       <span class="daidai">(o)</span>
      .---.
@@ -24,10 +25,13 @@ addArt({
   (         )
  <span class="stand">=============</span>
    <span class="stand">|_______|</span></pre>
+    </div>
   </div>
 `,
   css: `
-header { position: relative; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .newyear-box)) { position: relative; }
+.newyear-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .newyear { position: absolute; top: 8px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .newyear pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{mochi}}; }
 .newyear .greet { font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{greet}}; text-align: right; padding-bottom: 6px; }

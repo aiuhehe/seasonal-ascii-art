@@ -4,7 +4,7 @@ addArt({
   motif: "こいのぼりと「Children's Day!」",
   motion: "吹き流しとこいが順番に風になびき、文言がふわふわ上下",
   reduced: "アニメーションを止める",
-  root: ".koinobori",
+  root: ".koinobori-box",
   colors: { pole: "竿", streamer: "吹き流し", koi1: "こい1", koi2: "こい2", koi3: "こい3", greet: "文言" },
   palettes: [
     { name: "定番", colors: { pole: "#8a7a6a", streamer: "#8a5fc4", koi1: "#697689", koi2: "#dc4a4a", koi3: "#3f8fd9", greet: "#3f8f5a" } },
@@ -13,8 +13,9 @@ addArt({
     { name: "パステル", colors: { pole: "#a89a9a", streamer: "#b98be0", koi1: "#6fa8dc", koi2: "#e8809f", koi3: "#e0a860", greet: "#c06fa8" } },
   ],
   html: String.raw`
-  <div class="koinobori" aria-hidden="true">
-    <div class="greet"><span>Children's</span><br><span style="animation-delay:.3s">Day!</span></div>
+  <div class="koinobori-box" aria-hidden="true">
+    <div class="koinobori">
+      <div class="greet"><span>Children's</span><br><span style="animation-delay:.3s">Day!</span></div>
 <pre> <span class="star">(+)</span>
   |<span class="streamer">=[]~~~~~~~~~~~</span>
   |
@@ -23,10 +24,13 @@ addArt({
   |<span class="koi2">=(@ ))))))))&gt;&lt;</span>
   |<span class="koi3">=(@ )))))&gt;&lt;</span>
   |</pre>
+    </div>
   </div>
 `,
   css: `
-header { position: relative; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .koinobori-box)) { position: relative; }
+.koinobori-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .koinobori { position: absolute; top: 10px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .koinobori pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{pole}}; }
 .koinobori .greet { font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{greet}}; text-align: right; padding-bottom: 6px; white-space: nowrap; }
