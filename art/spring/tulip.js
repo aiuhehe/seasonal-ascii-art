@@ -4,7 +4,7 @@ addArt({
   motif: "チューリップとちょうちょ、「Spring is here!」",
   motion: "花が順番に揺れ、ちょうちょが羽ばたきながら横切り、文言がふわふわ上下",
   reduced: "アニメーションを止め、ちょうちょは非表示にする",
-  root: ".tulip, .tulip-sky",
+  root: ".tulip-box",
   colors: { leaf: "茎・葉", f1: "花1", f2: "花2", f3: "花3", butterfly: "ちょうちょ", greet: "文言" },
   palettes: [
     { name: "赤・白・黄", colors: { leaf: "#4f9d5d", f1: "#dc4a4a", f2: "#98a0aa", f3: "#e0a800", butterfly: "#d9a020", greet: "#cf4f5f" } },
@@ -13,12 +13,13 @@ addArt({
     { name: "オレンジ", colors: { leaf: "#6b9a4a", f1: "#ee8a1d", f2: "#e8b100", f3: "#dc5f3a", butterfly: "#5fa8d0", greet: "#d9701a" } },
   ],
   html: String.raw`
-  <div class="tulip-sky" aria-hidden="true">
-    <i style="top:24px;animation-delay:-4s"><b>}i{</b></i>
-    <i style="top:66px;animation-duration:21s;animation-delay:-13s"><b>}i{</b></i>
-  </div>
-  <div class="tulip" aria-hidden="true">
-    <div class="greet"><span>Spring</span><br><span style="animation-delay:.3s">is here!</span></div>
+  <div class="tulip-box" aria-hidden="true">
+    <div class="tulip-sky">
+      <i style="top:24px;animation-delay:-4s"><b>}i{</b></i>
+      <i style="top:66px;animation-duration:21s;animation-delay:-13s"><b>}i{</b></i>
+    </div>
+    <div class="tulip">
+      <div class="greet"><span>Spring</span><br><span style="animation-delay:.3s">is here!</span></div>
 <pre>        <span class="f2">|V|</span>
   <span class="f1">|V|</span>   <span class="f2">\_/</span>   <span class="f3">|V|</span>
   <span class="f1">\_/</span>    |    <span class="f3">\_/</span>
@@ -26,10 +27,13 @@ addArt({
   \|/    |    \|/
  '''''''''''''''''
 </pre>
+    </div>
   </div>
 `,
   css: `
-header { position: relative; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .tulip-box)) { position: relative; }
+.tulip-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .tulip { position: absolute; top: 14px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .tulip pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{leaf}}; }
 .tulip .greet { font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{greet}}; text-align: right; padding-bottom: 6px; white-space: nowrap; }

@@ -4,7 +4,7 @@ addArt({
   motif: "黒猫と「Happy Halloween!」",
   motion: "目がまばたきし、しっぽが揺れ、文言がふわふわ上下",
   reduced: "アニメーションを止める",
-  root: ".kuroneko",
+  root: ".kuroneko-box",
   colors: { cat: "ねこ", eye: "目", fence: "塀", greet: "文言" },
   palettes: [
     { name: "黒猫", colors: { cat: "#78708f", eye: "#d9a400", fence: "#a0703a", greet: "#e07b1a" } },
@@ -13,8 +13,9 @@ addArt({
     { name: "むらさき", colors: { cat: "#945dbb", eye: "#6bbf3a", fence: "#826b9b", greet: "#945dbb" } },
   ],
   html: String.raw`
-  <div class="kuroneko" aria-hidden="true">
-    <div class="greet"><span>Happy</span><br><span style="animation-delay:.3s">Halloween!</span></div>
+  <div class="kuroneko-box" aria-hidden="true">
+    <div class="kuroneko">
+      <div class="greet"><span>Happy</span><br><span style="animation-delay:.3s">Halloween!</span></div>
 <pre>   /\_/\
   ( <span class="eye">o</span>.<span class="eye">o</span> )  <span class="tail">_</span>
    ) ~ (    <span class="tail">\</span>
@@ -22,10 +23,13 @@ addArt({
  (  | |  )__/
 <span class="fence">==|====|====|====</span>
   <span class="fence">|    |    |</span></pre>
+    </div>
   </div>
 `,
   css: `
-header { position: relative; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .kuroneko-box)) { position: relative; }
+.kuroneko-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .kuroneko { position: absolute; top: 12px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .kuroneko pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{cat}}; }
 .kuroneko .greet { font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{greet}}; text-align: right; padding-bottom: 6px; white-space: nowrap; }

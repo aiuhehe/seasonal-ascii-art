@@ -4,7 +4,7 @@ addArt({
   motif: "こたつとみかん、「Stay Warm!」",
   motion: "湯のみから湯気が立ち、文言がふわふわ上下、雪が降る",
   reduced: "アニメーションを止め、雪は非表示にする",
-  root: ".kotatsu, .kotatsu-fall",
+  root: ".kotatsu-box",
   colors: { futon: "布団", table: "天板", mikan: "みかん", basket: "かご", cup: "湯のみ", greet: "文言", snow: "雪" },
   palettes: [
     { name: "定番", colors: { futon: "#c8504a", table: "#9c6b3b", mikan: "#ee8a1d", basket: "#a8844f", cup: "#5f8f7a", greet: "#d14233", snow: "#9fc4e8" } },
@@ -13,9 +13,10 @@ addArt({
     { name: "もも", colors: { futon: "#d9809f", table: "#a87f6a", mikan: "#f0954a", basket: "#c0a080", cup: "#8fa8b8", greet: "#c4587e", snow: "#e8c0d0" } },
   ],
   html: String.raw`
-  <div class="kotatsu-fall" id="kotatsu-fall" aria-hidden="true"></div>
-  <div class="kotatsu" aria-hidden="true">
-    <div class="greet"><span>Stay</span><br><span style="animation-delay:.3s">Warm!</span></div>
+  <div class="kotatsu-box" aria-hidden="true">
+    <div class="kotatsu-fall" id="kotatsu-fall"></div>
+    <div class="kotatsu">
+      <div class="greet"><span>Stay</span><br><span style="animation-delay:.3s">Warm!</span></div>
 <pre>     <span class="steam">~</span>     <span class="mikan">o</span>
     <span class="cup">[_]</span>  <span class="basket">(</span><span class="mikan">ooo</span><span class="basket">)</span>
  <span class="table">.=======</span><span class="basket">\___/</span><span class="table">=======.</span>
@@ -23,10 +24,13 @@ addArt({
  / # # # # # # # # # \
 /_____________________\
 </pre>
+    </div>
   </div>
 `,
   css: `
-header { position: relative; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .kotatsu-box)) { position: relative; }
+.kotatsu-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .kotatsu { position: absolute; top: 16px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .kotatsu pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{futon}}; }
 .kotatsu .greet { font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{greet}}; text-align: right; padding-bottom: 6px; white-space: nowrap; }

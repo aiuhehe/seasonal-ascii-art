@@ -4,7 +4,7 @@ addArt({
   motif: "ハートと「Happy Valentine!」",
   motion: "大きなハートが鼓動し、小さなハートがのぼっていき、文言がふわふわ上下",
   reduced: "アニメーションを止め、小さなハートは非表示にする",
-  root: ".valentine, .valentine-up",
+  root: ".valentine-box",
   colors: { heart: "ハート", fill: "中の模様", small: "小さなハート", greet: "文言" },
   palettes: [
     { name: "赤", colors: { heart: "#d13f55", fill: "#e88a9a", small: "#e88a9a", greet: "#cf3f59" } },
@@ -13,19 +13,23 @@ addArt({
     { name: "紫", colors: { heart: "#9a5fc4", fill: "#c9a0e0", small: "#c9a0e0", greet: "#945dbb" } },
   ],
   html: String.raw`
-  <div class="valentine-up" id="valentine-up" aria-hidden="true"></div>
-  <div class="valentine" aria-hidden="true">
-    <div class="greet"><span>Happy</span><br><span style="animation-delay:.3s">Valentine!</span></div>
+  <div class="valentine-box" aria-hidden="true">
+    <div class="valentine-up" id="valentine-up"></div>
+    <div class="valentine">
+      <div class="greet"><span>Happy</span><br><span style="animation-delay:.3s">Valentine!</span></div>
 <pre>   .--. .--.
   /<span class="fill"> &lt;3 </span>'<span class="fill"> &lt;3 </span>\
   \<span class="fill">  &lt;3 &lt;3 </span>/
    '.<span class="fill"> &lt;3  </span>.'
      '. .'
        '</pre>
+    </div>
   </div>
 `,
   css: `
-header { position: relative; overflow: hidden; }
+/* 親要素に position の指定が無いときだけ効く */
+:where(:has(> .valentine-box)) { position: relative; }
+.valentine-box { position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none; }
 .valentine { position: absolute; top: 20px; right: 24px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; user-select: none; }
 .valentine pre { margin: 0; font: 11px/1.15 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{heart}}; }
 .valentine .greet { font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: {{greet}}; text-align: right; padding-bottom: 6px; white-space: nowrap; }

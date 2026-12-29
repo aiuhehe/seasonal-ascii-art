@@ -27,7 +27,7 @@ function buildPrompt(art, colors) {
   const place = art.full ? "ページ全体（body の直下）" : "【置き場所（例: ヘッダー右上）】";
   const layout = art.full
     ? "position: fixed で画面全体に重ねる"
-    : "position: absolute で重ねる。親要素に position の指定が無ければ relative を付ける";
+    : "飾り専用の外枠を position: absolute で重ね、overflow: hidden は外枠だけに付ける。header などの既存要素の position や overflow は上書きせず、親要素に position の指定が無いときだけ relative を付ける";
   return `【対象ファイル】の${place}に、季節の飾りを追加してください。
 モチーフと文言: ${art.motif}
 
